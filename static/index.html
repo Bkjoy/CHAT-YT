@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAT-YT // Neural Video Intelligence Studio</title>
+  <link rel="stylesheet" href="/static/menubar.css?v=1" />
+  <link rel="stylesheet" href="/static/style.css?v=20261202" />
+</head>
+<body>
+  <!-- Live Neural Constellation Canvas & Atmospheric Lighting -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="grid-overlay"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Top Unified Menu Bar -->
+  <div class="studio-frame">
+    <header class="unified-header">
+      <div class="unified-header-inner">
+        <a href="/" class="unified-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-ring"></span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <polygon points="8 5 19 12 8 19 8 5" fill="currentColor"></polygon>
+            </svg>
+          </span>
+          <span class="unified-brand-text">CHAT-YT</span>
+          <span class="unified-brand-tag">AI STUDIO</span>
+        </a>
+
+        <nav class="unified-menu" aria-label="Main Menu">
+          <a href="/" class="unified-menu-link">Overview</a>
+          <a href="/app" class="unified-menu-link active">Working Page</a>
+          <a href="/reviews" class="unified-menu-link">Reviews</a>
+        </nav>
+
+        <div class="unified-actions">
+          <button id="inspect-chunks-btn" type="button" class="drawer-toggle" disabled>
+            <span class="btn-dot"></span>
+            Inspect Vectors
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Studio Rack -->
+      <aside class="sidebar">
+        <form id="video-form" class="glass-card spotlight-card" novalidate>
+          <div class="card-head">
+            <span class="mono-label">01 // SOURCE INGESTION</span>
+            <kbd class="kbd-hint" title="Focus URL input">⌘K</kbd>
+          </div>
+
+          <div class="url-field-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <input
+              id="youtube-url"
+              type="url"
+              placeholder="https://youtube.com/watch?v=..."
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button id="load-btn" type="submit" class="btn-cinema">
+            <span class="btn-label">Extract ID &amp; Build Index</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Pipeline Stage Tracker -->
+        <div id="pipeline-tracker" class="glass-card spotlight-card">
+          <div class="card-head">
+            <span class="mono-label">02 // PIPELINE TELEMETRY</span>
+            <span id="pipeline-state-pill" class="state-pill idle">IDLE</span>
+          </div>
+          <ul class="stage-list">
+            <li class="stage-item" data-stage="extract">
+              <span class="stage-dot"></span>
+              <span class="stage-name">Extract Video ID</span>
+              <span class="stage-code">REGEX/URL</span>
+            </li>
+            <li class="stage-item" data-stage="transcript">
+              <span class="stage-dot"></span>
+              <span class="stage-name">Fetch Transcript</span>
+              <span class="stage-code">YT-API</span>
+            </li>
+            <li class="stage-item" data-stage="index">
+              <span class="stage-dot"></span>
+              <span class="stage-name">Embed &amp; Vectorize</span>
+              <span class="stage-code">850/200</span>
+            </li>
+            <li class="stage-item" data-stage="ready">
+              <span class="stage-dot"></span>
+              <span class="stage-name">Arm RAG Chain</span>
+              <span class="stage-code">FAISS k=4</span>
+            </li>
+          </ul>
+        </div>
+
+        <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Cinema Video Card -->
+        <section id="video-card" class="video-card glass-card spotlight-card hidden" aria-label="Loaded video details">
+          <div class="cinema-frame" id="cinema-frame">
+            <img id="video-thumb" src="" alt="YouTube video thumbnail" />
+            <div class="scan-beam hidden" id="scan-beam" aria-hidden="true"></div>
+            <div class="cinema-vignette" aria-hidden="true"></div>
+            <button id="play-embed-btn" type="button" class="play-trigger" title="Watch video inside studio">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+              <span>Play Stream</span>
+            </button>
+            <a id="video-external-link" href="#" target="_blank" rel="noopener noreferrer" class="ext-link">
+              YouTube ↗
+            </a>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-cell id-cell">
+              <span class="t-label">EXTRACTED VIDEO_ID</span>
+              <div class="id-bar">
+                <code id="video-id-value">—</code>
+                <button id="copy-id-btn" type="button" class="micro-btn" title="Copy Video ID">Copy</button>
+              </div>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">LANG</span>
+              <span id="video-lang" class="t-val">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">VECTORS</span>
+              <span id="video-chunks" class="t-val">—</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">WORDS</span>
+              <span id="video-words" class="t-val">—</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="sidebar-footer">
+          <button id="clear-chat-btn" type="button" class="btn-ghost" disabled>
+            Reset Session
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Neural Theatre -->
+      <main class="chat-panel">
+        <div class="theatre-header">
+          <div class="header-left">
+            <span id="header-dot" class="pulse-dot idle"></span>
+            <div>
+              <h2 id="header-title">Neural Stage Ready</h2>
+              <p id="header-subtitle">Paste a YouTube link to initialize transcript retrieval and vector search.</p>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="global-status-text" class="global-status">STANDBY · AWAITING STREAM</span>
+          </div>
+
+          <div class="header-metrics" aria-label="Session telemetry">
+            <div class="metric-pill">
+              <span class="m-key">QUERIES</span>
+              <span id="metric-queries" class="m-val">0</span>
+            </div>
+            <div class="metric-pill">
+              <span class="m-key">LATENCY</span>
+              <span id="metric-latency" class="m-val">—</span>
+            </div>
+          </div>
+        </div>
+
+        <section id="messages" class="messages" aria-live="polite">
+          <!-- Cinematic Hero State -->
+          <div id="empty-state" class="empty-state">
+            <div class="hero-kicker">
+              <span class="kicker-dot"></span>
+              LANGCHAIN · FAISS · GEMINI 3.6 FLASH
+            </div>
+
+            <h1>Decode Any Video.<br /><span>Interrogate Every Idea.</span></h1>
+
+            <p class="hero-desc">
+              Drop a YouTube URL below. CHAT-YT automatically extracts the video ID, pulls the transcript,
+              indexes semantic chunks into FAISS, and delivers answers strictly grounded in the video.
+            </p>
+
+            <!-- Central Hero Command Bar -->
+            <form id="hero-form" class="hero-command" novalidate>
+              <input
+                id="hero-url-input"
+                type="url"
+                placeholder="Paste YouTube video link (e.g. https://www.youtube.com/watch?v=...)"
+                autocomplete="off"
+                required
+              />
+              <button id="hero-load-btn" type="submit" class="hero-submit">
+                <span>Initialize RAG</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14"></path>
+                  <path d="M13 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </form>
+
+            <div class="arch-flow" aria-label="Model pipeline architecture">
+              <div class="arch-node">
+                <span class="arch-step">STAGE 01</span>
+                <span class="arch-title">Auto ID Extract</span>
+                <span class="arch-sub">watch · shorts · live</span>
+              </div>
+              <span class="arch-arrow">→</span>
+              <div class="arch-node">
+                <span class="arch-step">STAGE 02</span>
+                <span class="arch-title">Text Splitter</span>
+                <span class="arch-sub">850 chars · 200 ovlp</span>
+              </div>
+              <span class="arch-arrow">→</span>
+              <div class="arch-node">
+                <span class="arch-step">STAGE 03</span>
+                <span class="arch-title">FAISS Similarity</span>
+                <span class="arch-sub">gemini-embedding-2</span>
+              </div>
+              <span class="arch-arrow">→</span>
+              <div class="arch-node accent">
+                <span class="arch-step">STAGE 04</span>
+                <span class="arch-title">Grounded Synthesis</span>
+                <span class="arch-sub">gemini-3.6-flash</span>
+              </div>
+            </div>
+
+            <div class="quick-demo">
+              <span class="demo-label">Instant demo stream:</span>
+              <button id="demo-fill-btn" type="button" class="demo-pill" data-url="https://www.youtube.com/watch?v=TjPPIf-M6KE">
+                <code>TjPPIf-M6KE</code>
+                <span>https://www.youtube.com/watch?v=TjPPIf-M6KE</span>
+                <span class="demo-cta">Launch →</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="suggestions" class="suggestions hidden" aria-label="Suggested prompts">
+          <button type="button" class="suggestion-chip">Summarize the core thesis and key insights</button>
+          <button type="button" class="suggestion-chip">What frameworks or mental models are discussed?</button>
+          <button type="button" class="suggestion-chip">List the most important takeaways from this video</button>
+        </div>
+
+        <form id="chat-form" class="composer-wrap">
+          <div class="composer">
+            <textarea
+              id="question-input"
+              rows="1"
+              placeholder="Initialize a YouTube stream to begin questioning..."
+              disabled
+            ></textarea>
+            <div class="composer-actions">
+              <span class="enter-hint">Enter ↵</span>
+              <button id="send-btn" type="submit" class="send-btn" disabled aria-label="Send question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Vector Chunk Inspector Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="chunk-drawer" class="chunk-drawer hidden" aria-label="Indexed FAISS chunks inspector">
+    <div class="drawer-head">
+      <div>
+        <span class="mono-label">FAISS VECTOR STORE // CHUNK PREVIEW</span>
+        <h3 id="drawer-title">Indexed Transcript Segments</h3>
+      </div>
+      <button id="close-drawer-btn" type="button" class="micro-btn">Close ✕</button>
+    </div>
+    <p class="drawer-sub">
+      Showing leading segments produced by <code>RecursiveCharacterTextSplitter(chunk_size=850, chunk_overlap=200)</code>.
+    </p>
+    <div id="chunk-list" class="chunk-list"></div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

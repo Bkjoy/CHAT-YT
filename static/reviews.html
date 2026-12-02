@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAT-YT // Community Reviews</title>
+  <link rel="stylesheet" href="/static/menubar.css?v=1" />
+  <link rel="stylesheet" href="/static/reviews.css?v=20261202" />
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="grid-overlay"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Unified Menu Bar -->
+  <header class="unified-header">
+    <div class="unified-header-inner">
+      <a href="/" class="unified-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-ring"></span>
+          <svg viewBox="0 0 24 24" fill="none">
+            <polygon points="8 5 19 12 8 19 8 5" fill="currentColor"></polygon>
+          </svg>
+        </span>
+        <span class="unified-brand-text">CHAT-YT</span>
+        <span class="unified-brand-tag">REVIEWS</span>
+      </a>
+
+      <nav class="unified-menu" aria-label="Main Menu">
+        <a href="/" class="unified-menu-link">Overview</a>
+        <a href="/app" class="unified-menu-link">Working Page</a>
+        <a href="/reviews" class="unified-menu-link active">Reviews</a>
+      </nav>
+
+      <div class="unified-actions">
+        <button id="owner-unlock-btn" type="button" class="owner-btn">
+          <span class="lock-dot"></span>
+          <span id="owner-btn-label">Owner View</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="page-hero">
+      <span class="mono-kicker">PUBLIC FEEDBACK · PRIVATE GMAIL VERIFICATION</span>
+      <h1>Share Your Experience With <span>CHAT-YT</span></h1>
+      <p>
+        Leave a public review using your Gmail address. Everyone can read the community reviews,
+        while email addresses remain strictly private and visible only to the project owner.
+      </p>
+    </section>
+
+    <div class="reviews-layout">
+      <!-- Left Column: Rating Summary + Submission Form -->
+      <aside class="left-col">
+        <!-- Rating Summary -->
+        <section class="glass-card spotlight-card summary-card" aria-label="Rating summary">
+          <div class="summary-top">
+            <div class="avg-score">
+              <span id="avg-rating" class="big-num">0.0</span>
+              <span class="out-of">/ 5.0</span>
+            </div>
+            <div class="summary-meta">
+              <div id="avg-stars" class="stars-display" aria-label="Average stars">★★★★★</div>
+              <span id="total-reviews-label" class="total-count">0 reviews</span>
+            </div>
+          </div>
+
+          <div id="rating-breakdown" class="breakdown">
+            <div class="bd-row" data-star="5"><span>5★</span><div class="bd-bar"><i></i></div><b>0</b></div>
+            <div class="bd-row" data-star="4"><span>4★</span><div class="bd-bar"><i></i></div><b>0</b></div>
+            <div class="bd-row" data-star="3"><span>3★</span><div class="bd-bar"><i></i></div><b>0</b></div>
+            <div class="bd-row" data-star="2"><span>2★</span><div class="bd-bar"><i></i></div><b>0</b></div>
+            <div class="bd-row" data-star="1"><span>1★</span><div class="bd-bar"><i></i></div><b>0</b></div>
+          </div>
+        </section>
+
+        <!-- Review Submission Form -->
+        <form id="review-form" class="glass-card spotlight-card review-form" novalidate>
+          <div class="form-head">
+            <span class="mono-kicker">SUBMIT A REVIEW</span>
+            <span class="privacy-pill">Gmail Hidden Publicly</span>
+          </div>
+
+          <div class="field">
+            <label for="rev-name">Your Name</label>
+            <input id="rev-name" type="text" placeholder="e.g. Alex Rivera" maxlength="60" required />
+          </div>
+
+          <div class="field">
+            <label for="rev-gmail">Gmail Address</label>
+            <input id="rev-gmail" type="email" placeholder="yourname@gmail.com" maxlength="120" required />
+            <small class="field-note">Required (<code>@gmail.com</code>). Only visible to the site owner.</small>
+          </div>
+
+          <div class="field">
+            <label>Rating</label>
+            <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star-btn active" data-val="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn active" data-val="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn active" data-val="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn active" data-val="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn active" data-val="5" aria-label="5 stars">★</button>
+              <span id="rating-text" class="rating-text">5 / 5</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rev-comment">Your Review</label>
+            <textarea
+              id="rev-comment"
+              rows="4"
+              placeholder="What did you think of the YouTube RAG accuracy, speed, and design?"
+              maxlength="1500"
+              required
+            ></textarea>
+          </div>
+
+          <div id="form-feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+          <button id="submit-review-btn" type="submit" class="btn-cinema">
+            <span class="btn-label">Publish Review</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </aside>
+
+      <!-- Right Column: Public Reviews Feed -->
+      <section class="right-col" aria-label="Community reviews">
+        <div class="feed-header">
+          <div>
+            <h2>Community Reviews</h2>
+            <p id="feed-subtitle">Publicly visible feedback · Reviewer emails are hidden</p>
+          </div>
+          <span id="owner-mode-badge" class="owner-badge hidden">OWNER MODE · EMAILS UNLOCKED</span>
+        </div>
+
+        <div id="reviews-list" class="reviews-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Owner Key Modal -->
+  <div id="owner-modal-backdrop" class="modal-backdrop hidden"></div>
+  <div id="owner-modal" class="modal glass-card hidden" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="mono-kicker">OWNER AUTHENTICATION</span>
+        <h3 id="owner-modal-title">Unlock Private Gmail Addresses</h3>
+      </div>
+      <button id="close-modal-btn" type="button" class="micro-btn">✕</button>
+    </div>
+    <p class="modal-desc">
+      Enter your <code>REVIEW_ADMIN_KEY</code> from <code>.env</code> to view reviewer Gmail addresses.
+    </p>
+    <form id="owner-auth-form" class="modal-form">
+      <input id="owner-key-input" type="password" placeholder="Enter owner key..." autocomplete="off" required />
+      <div id="owner-auth-error" class="feedback error hidden"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancel-modal-btn" class="btn-ghost">Cancel</button>
+        <button type="submit" class="btn-cinema">Unlock Emails</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/static/reviews.js"></script>
+</body>
+</html>

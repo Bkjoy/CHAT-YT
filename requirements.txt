@@ -1,0 +1,36 @@
+# LangChain Core
+langchain
+langchain-community
+langchain-core
+
+# Google Gemini (PaLM) Integration
+langchain-google-genai
+google-generativeai
+
+
+# Environment Variable Management
+python-dotenv
+
+
+# Machine Learning Utilities
+numpy
+scikit-learn
+
+
+#python -m pip install youtube-transcript-api faiss-cpu tiktoken
+
+youtube-transcript-api
+faiss-cpu
+tiktoken
+
+langchain-text-splitters
+
+# Web API & Server
+fastapi
+uvicorn
+
+
+#python3 -m pip install -r requirements.txt
+
+# cd /Users/joybiswas/Desktop/CHAT-YT
+# ./venv/bin/uvicorn app:app --reload --port 8000

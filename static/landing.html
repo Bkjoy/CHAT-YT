@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAT-YT // Cinematic Architecture &amp; Project Overview</title>
+  <link rel="stylesheet" href="/static/menubar.css?v=1" />
+  <link rel="stylesheet" href="/static/landing.css?v=20261202b" />
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="grid-overlay"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Unified Menu Bar -->
+  <header class="unified-header">
+    <div class="unified-header-inner">
+      <a href="/" class="unified-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-ring"></span>
+          <svg viewBox="0 0 24 24" fill="none">
+            <polygon points="8 5 19 12 8 19 8 5" fill="currentColor"></polygon>
+          </svg>
+        </span>
+        <span class="unified-brand-text">CHAT-YT</span>
+        <span class="unified-brand-tag">RAG ARCHITECTURE</span>
+      </a>
+
+      <nav class="unified-menu" aria-label="Main Menu">
+        <a href="/" class="unified-menu-link active">Overview</a>
+        <a href="/app" class="unified-menu-link">Working Page</a>
+        <a href="/reviews" class="unified-menu-link">Reviews</a>
+      </nav>
+
+      <div class="unified-actions">
+        <a href="/app" class="nav-cta">
+          <span>Launch Studio</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14"></path>
+            <path d="M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero Section -->
+    <section id="overview" class="hero container reveal">
+      <div class="hero-pill">
+        <span class="pill-dot"></span>
+        YOUTUBE TRANSCRIPT RETRIEVAL-AUGMENTED GENERATION
+      </div>
+
+      <h1>
+        Turn Any YouTube Video Into a<br />
+        <span>Grounded AI Knowledge Engine.</span>
+      </h1>
+
+      <p class="hero-lead">
+        CHAT-YT is an end-to-end RAG system built with Python, FastAPI, LangChain, FAISS, and Google Gemini.
+        Paste a YouTube link—it automatically extracts the video ID, pulls the transcript, builds a dense
+        vector index, and answers any question strictly from what was spoken.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/app" class="btn-primary-glow">
+          <span>Open Working Studio</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14"></path>
+            <path d="M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="#pipeline" class="btn-secondary-glass">
+          <span>Explore System Architecture ↓</span>
+        </a>
+      </div>
+
+      <!-- Direct Launch Bar into /app -->
+      <form id="quick-launch-form" class="quick-launch" novalidate>
+        <span class="ql-prefix">URL → STUDIO</span>
+        <input
+          id="quick-launch-input"
+          type="url"
+          placeholder="Or paste a YouTube link right here to launch straight into Q&A..."
+          autocomplete="off"
+        />
+        <button type="submit" class="ql-btn">Run Pipeline →</button>
+      </form>
+
+      <!-- Live Stat Strip -->
+      <div class="stat-strip">
+        <div class="stat-box">
+          <span class="stat-num">850 / 200</span>
+          <span class="stat-lbl">Chunk Size / Overlap</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">FAISS k=4</span>
+          <span class="stat-lbl">Top-K Vector Retrieval</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">gemini-embedding-2</span>
+          <span class="stat-lbl">Semantic Vector Model</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">gemini-3.6-flash</span>
+          <span class="stat-lbl">Grounded Synthesis LLM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cinematic Workflow Theatre -->
+    <section id="pipeline" class="section container reveal">
+      <div class="section-head">
+        <span class="mono-kicker">01 // LIVE VISUAL WORKFLOW EXECUTION</span>
+        <h2>Watch How CHAT-YT Works Step-by-Step</h2>
+        <p>
+          Follow a YouTube link as it flows live through ID extraction, transcript ingestion,
+          overlapping chunking, vector embedding, FAISS retrieval, and Gemini 3.6 Flash synthesis.
+        </p>
+      </div>
+
+      <!-- Email Gate for Workflow Simulation -->
+      <div id="pipeline-lock-card" class="pipeline-lock-card spotlight-card">
+        <span class="mono-kicker">ARCHITECTURE ACCESS // EMAIL REQUIRED</span>
+        <h3>Enter Your Email Address to Reveal the Live Workflow</h3>
+        <p>
+          Submit your email address below to unlock the interactive 6-stage RAG workflow simulation
+          and pipeline code blueprint.
+        </p>
+        <form id="pipeline-unlock-form" class="lock-form" novalidate>
+          <input
+            id="pipeline-email-input"
+            type="email"
+            placeholder="Enter your email address (e.g. you@gmail.com)"
+            autocomplete="email"
+            required
+          />
+          <button id="pipeline-unlock-btn" type="submit" class="btn-primary-glow">
+            <span>Unlock Pipeline View →</span>
+          </button>
+        </form>
+        <div id="pipeline-unlock-error" class="lock-error hidden" role="alert"></div>
+      </div>
+
+      <!-- Cinema Controls & Stage Selector (Hidden until email entered) -->
+      <div id="workflow-shell" class="workflow-shell spotlight-card hidden">
+        <div class="wf-topbar">
+          <div class="wf-status">
+            <span class="pill-dot"></span>
+            <span id="wf-stage-counter">SIMULATION · STAGE 01 / 06</span>
+          </div>
+          <div class="wf-controls">
+            <button id="wf-play-btn" type="button" class="wf-ctrl-btn">⏸ Pause</button>
+            <button id="wf-next-btn" type="button" class="wf-ctrl-btn">Next Stage →</button>
+          </div>
+        </div>
+
+        <div class="wf-progress-track">
+          <div id="wf-progress-fill" class="wf-progress-fill"></div>
+        </div>
+
+        <div class="pipeline-stage-bar" id="stage-selector" role="tablist" aria-label="Pipeline stages">
+          <button type="button" class="p-node active" data-step="0">
+            <span class="p-num">01</span>
+            <span class="p-title">URL → Video ID</span>
+            <span class="p-sub">Auto Parse</span>
+          </button>
+          <span class="p-wire"><span></span></span>
+          <button type="button" class="p-node" data-step="1">
+            <span class="p-num">02</span>
+            <span class="p-title">Transcript API</span>
+            <span class="p-sub">Captions</span>
+          </button>
+          <span class="p-wire"><span></span></span>
+          <button type="button" class="p-node" data-step="2">
+            <span class="p-num">03</span>
+            <span class="p-title">Text Splitter</span>
+            <span class="p-sub">850 / 200</span>
+          </button>
+          <span class="p-wire"><span></span></span>
+          <button type="button" class="p-node" data-step="3">
+            <span class="p-num">04</span>
+            <span class="p-title">Embeddings</span>
+            <span class="p-sub">gemini-emb-2</span>
+          </button>
+          <span class="p-wire"><span></span></span>
+          <button type="button" class="p-node" data-step="4">
+            <span class="p-num">05</span>
+            <span class="p-title">FAISS Search</span>
+            <span class="p-sub">Top-4 Cosine</span>
+          </button>
+          <span class="p-wire"><span></span></span>
+          <button type="button" class="p-node" data-step="5">
+            <span class="p-num">06</span>
+            <span class="p-title">Gemini RAG</span>
+            <span class="p-sub">3.6 Flash</span>
+          </button>
+        </div>
+
+        <!-- Animated Visual Stage Canvas -->
+        <div class="wf-theatre" id="wf-theatre">
+          <!-- Stage 0: URL -> Video ID -->
+          <div class="wf-scene active" data-scene="0">
+            <div class="scene-visual scene-url">
+              <div class="url-scanner-box">
+                <span class="url-muted">https://www.youtube.com/watch?v=</span><span class="url-id-highlight">TjPPIf-M6KE</span><span class="url-muted">&amp;t=42s</span>
+                <div class="laser-line"></div>
+              </div>
+              <div class="flow-down-arrow">↓ <span>extract_video_id()</span></div>
+              <div class="extracted-id-card">
+                <span class="eid-label">EXTRACTED VIDEO_ID</span>
+                <code>TjPPIf-M6KE</code>
+                <span class="eid-ok">✓ 11-CHAR VALID</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 1: Transcript API -->
+          <div class="wf-scene" data-scene="1">
+            <div class="scene-visual scene-transcript">
+              <div class="caption-stream">
+                <div class="cap-chip"><b>00:02</b> "When you look closely at how founders think..."</div>
+                <div class="cap-chip"><b>00:18</b> "Finding non-obvious patterns before anyone else..."</div>
+                <div class="cap-chip"><b>00:35</b> "Building systems that compound over decades..."</div>
+              </div>
+              <div class="flow-down-arrow">↓ <span>YouTubeTranscriptApi().fetch("TjPPIf-M6KE")</span></div>
+              <div class="merged-transcript-pill">
+                <span>Unified Transcript Stream</span>
+                <b>63,583 chars · 12,340 words · EN</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2: Text Splitter -->
+          <div class="wf-scene" data-scene="2">
+            <div class="scene-visual scene-splitter">
+              <div class="split-ribbon">
+                <div class="s-chunk">
+                  <span>CHUNK #01</span>
+                  <small>0 → 850 chars</small>
+                </div>
+                <div class="s-bridge">200c overlap</div>
+                <div class="s-chunk">
+                  <span>CHUNK #02</span>
+                  <small>650 → 1500 chars</small>
+                </div>
+                <div class="s-bridge">200c overlap</div>
+                <div class="s-chunk">
+                  <span>CHUNK #03</span>
+                  <small>1300 → 2150 chars</small>
+                </div>
+              </div>
+              <div class="flow-down-arrow">↓ <span>RecursiveCharacterTextSplitter(850, 200)</span></div>
+              <div class="merged-transcript-pill">
+                <span>Document Chunks Ready</span>
+                <b>98 overlapping context segments</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3: Embeddings -->
+          <div class="wf-scene" data-scene="3">
+            <div class="scene-visual scene-embed">
+              <div class="embed-pipeline">
+                <div class="embed-in">
+                  <span>Chunk Text</span>
+                  <small>"Finding non-obvious patterns..."</small>
+                </div>
+                <div class="embed-core">
+                  <div class="core-ring"></div>
+                  <span>gemini-embedding-2</span>
+                </div>
+                <div class="embed-out">
+                  <span>Dense Vector</span>
+                  <code>[0.184, -0.742, 0.419, 0.903, ...]</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4: FAISS Search -->
+          <div class="wf-scene" data-scene="4">
+            <div class="scene-visual scene-faiss">
+              <div class="faiss-query-pill">Query Vector: <b>"What is this video mainly about?"</b></div>
+              <div class="faiss-matches">
+                <div class="f-hit"><span>Chunk #01</span><div class="f-bar"><i style="width:94%"></i></div><b>0.94</b></div>
+                <div class="f-hit"><span>Chunk #14</span><div class="f-bar"><i style="width:89%"></i></div><b>0.89</b></div>
+                <div class="f-hit"><span>Chunk #27</span><div class="f-bar"><i style="width:85%"></i></div><b>0.85</b></div>
+                <div class="f-hit"><span>Chunk #62</span><div class="f-bar"><i style="width:81%"></i></div><b>0.81</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 5: LCEL + Gemini 3.6 Flash -->
+          <div class="wf-scene" data-scene="5">
+            <div class="scene-visual scene-synth">
+              <div class="synth-rails">
+                <div class="rail-item"><span>{context}</span> Top-4 FAISS Chunks</div>
+                <div class="rail-item"><span>{question}</span> User Prompt</div>
+              </div>
+              <div class="flow-down-arrow">↓ <span>PromptTemplate | gemini-3.6-flash | StrOutputParser</span></div>
+              <div class="synth-answer">
+                <span class="ans-tag">GROUNDED RESPONSE</span>
+                <p>"Based on the transcript, the video explores Sam Altman's mindset, fears, pattern recognition, and lessons on building meaningful work..."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Stage Explanation & Code Strip -->
+        <div class="blueprint-panel">
+          <div class="bp-left">
+            <div class="bp-header">
+              <span id="bp-badge" class="bp-badge">STAGE 01 // URL INGESTION</span>
+              <span id="bp-symbol" class="bp-symbol">extract_video_id(url)</span>
+            </div>
+            <h3 id="bp-title">Automatic YouTube Video ID Extraction</h3>
+            <p id="bp-desc"></p>
+            <ul id="bp-bullets" class="bp-bullets"></ul>
+          </div>
+
+          <div class="bp-right">
+            <div class="code-window">
+              <div class="code-topbar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span id="bp-file" class="code-filename">pipeline.py</span>
+              </div>
+              <pre><code id="bp-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Mechanics Section -->
+    <section id="mechanics" class="section container reveal">
+      <div class="section-head">
+        <span class="mono-kicker">02 // CORE ENGINEERING MECHANICS</span>
+        <h2>Context Preservation &amp; Zero-Hallucination Guardrails</h2>
+        <p>Visualizing how overlapping text chunks and strict prompt grounding keep every answer faithful to the video.</p>
+      </div>
+
+      <div class="mechanics-grid">
+        <!-- Chunk Overlap Visualizer -->
+        <article class="mech-card spotlight-card">
+          <div class="mech-top">
+            <span class="mono-kicker">RECURSIVE CHARACTER SPLITTING</span>
+            <h3>Sliding 200-Char Context Overlap</h3>
+          </div>
+          <p class="mech-desc">
+            Long transcripts are split into 850-character windows with a 200-character overlap so ideas spanning
+            chunk boundaries never lose semantic continuity during retrieval.
+          </p>
+
+          <div class="chunk-visual" aria-label="Chunk overlap diagram">
+            <div class="cv-track">
+              <div class="cv-block c1">
+                <span>Chunk 01</span>
+                <small>0 – 850 chars</small>
+              </div>
+              <div class="cv-overlap">200c overlap</div>
+              <div class="cv-block c2">
+                <span>Chunk 02</span>
+                <small>650 – 1500 chars</small>
+              </div>
+            </div>
+            <div class="cv-legend">
+              <span><i class="lg-a"></i> Primary Window (850)</span>
+              <span><i class="lg-o"></i> Shared Semantic Bridge (200)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Grounded LCEL Chain Visualizer -->
+        <article class="mech-card spotlight-card">
+          <div class="mech-top">
+            <span class="mono-kicker">LCEL PARALLEL EXECUTION</span>
+            <h3>Strict Transcript-Only Grounding</h3>
+          </div>
+          <p class="mech-desc">
+            <code>RunnableParallel</code> retrieves the top 4 FAISS chunks while forwarding the user's question in
+            parallel into a constrained prompt template that refuses unsupported claims.
+          </p>
+
+          <div class="lcel-diagram">
+            <div class="lcel-row">
+              <div class="lcel-box">User Question</div>
+              <span class="lcel-split">⑂</span>
+              <div class="lcel-branches">
+                <div class="lcel-branch"><code>retriever (k=4)</code> → <code>format_docs</code> → <b>{context}</b></div>
+                <div class="lcel-branch"><code>RunnablePassthrough()</code> → <b>{question}</b></div>
+              </div>
+            </div>
+            <div class="lcel-pipe">↓ PromptTemplate → ChatGoogleGenerativeAI(gemini-3.6-flash) → StrOutputParser</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final CTA Curtain -->
+    <section class="cta-curtain container reveal">
+      <div class="cta-box spotlight-card">
+        <span class="mono-kicker">READY TO INTERROGATE A VIDEO?</span>
+        <h2>Step Into the CHAT-YT Studio</h2>
+        <p>
+          Paste any YouTube video link, watch the pipeline extract the ID and vectorize the transcript,
+          and start asking questions in real time.
+        </p>
+        <a href="/app" class="btn-primary-glow big">
+          <span>Enter Working Page</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14"></path>
+            <path d="M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>CHAT-YT // Neural Video Intelligence</span>
+    <span>FastAPI · LangChain · FAISS · Google Gemini</span>
+  </footer>
+
+  <script src="/static/landing.js?v=20261202b"></script>
+</body>
+</html>
